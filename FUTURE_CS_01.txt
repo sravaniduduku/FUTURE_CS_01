@@ -1,0 +1,127 @@
+import requests
+from urllib.parse import urlparse
+
+def check_security_headers(url):
+    print("\n[+] Checking Security Headers...\n")
+
+    try:
+        response = requests.get(url, timeout=10)
+
+        headers = response.headers
+
+        security_headers = [
+            "Content-Security-Policy",
+            "Strict-Transport-Security",
+            "X-Frame-Options",
+            "X-Content-Type-Options",
+            "Referrer-Policy",
+            "Permissions-Policy"
+        ]
+
+        for header in security_headers:
+            if header in headers:
+                print(f"[OK] {header} Found")
+            else:
+                print(f"[WARNING] {header} Missing")
+
+    except requests.exceptions.RequestException as e:
+        print("Error:", e)
+
+
+def check_https(url):
+    print("\n[+] Checking HTTPS...\n")
+
+    parsed = urlparse(url)
+
+    if parsed.scheme == "https":
+        print("[OK] HTTPS Enabled")
+    else:
+        print("[WARNING] Website is not using HTTPS")
+
+
+def check_server_info(url):
+    print("\n[+] Checking Server Information...\n")
+
+    try:
+        response = requests.get(url, timeout=10)
+
+        server = response.headers.get("Server")
+
+        if server:
+            print(f"[INFO] Server Header Exposed: {server}")
+        else:
+            print("[OK] Server Header Hidden")
+
+    except Exception as e:
+        print("Error:", e)
+
+
+def check_cookie_security(url):
+    print("\n[+] Checking Cookie Security...\n")
+
+    try:
+        response = requests.get(url, timeout=10)
+
+        cookies = response.cookies
+
+        if not cookies:
+            print("[INFO] No Cookies Found")
+            return
+
+        for cookie in cookies:
+            print(f"Cookie Name: {cookie.name}")
+
+    except Exception as e:
+        print("Error:", e)
+
+
+def website_status(url):
+    print("\n[+] Checking Website Availability...\n")
+
+    try:
+        response = requests.get(url, timeout=10)
+
+        print("Status Code:", response.status_code)
+
+        if response.status_code == 200:
+            print("[OK] Website Accessible")
+        else:
+            print("[WARNING] Unexpected Status Code")
+
+    except Exception as e:
+        print("Error:", e)
+
+
+def generate_report(url):
+    print("\n")
+    print("=" * 50)
+    print(" WEBSITE VULNERABILITY ASSESSMENT REPORT ")
+    print("=" * 50)
+
+    website_status(url)
+    check_https(url)
+    check_security_headers(url)
+    check_server_info(url)
+    check_cookie_security(url)
+
+    print("\n")
+    print("=" * 50)
+    print(" Scan Completed Successfully ")
+    print("=" * 50)
+
+
+def main():
+    print("Cyber Security Task 1")
+    print("Website Vulnerability Scanner")
+
+    url = input("\nEnter Website URL (https://example.com): ").strip()
+
+    if not url.startswith("http"):
+        print("Please enter a valid URL with http:// or https://")
+        return
+
+    generate_report(url)
+
+
+if __name__ == "__main__":
+    main()
