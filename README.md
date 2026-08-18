@@ -2,7 +2,7 @@
 
 ### Project Overview:
 
-This project was completed as part of the **Future Interns Cyber Security Internship (Task 01)**. The objective of this task is to perform a basic vulnerability assessment of a live website, identify potential security issues, classify risks, and provide remediation recommendations.
+This project was completed as the part of the objective of this task is to perform a basic vulnerability assessment of a live website, identify potential security issues, classify risks, and provide remediation recommendations.
 
 The project demonstrates fundamental cyber security skills including website security analysis, vulnerability identification, risk assessment, and professional security reporting.
 
