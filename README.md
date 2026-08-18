@@ -1,4 +1,4 @@
-# FUTURE INTERNS – TASK 01
+
 
 ### Project Overview:
 
@@ -78,5 +78,4 @@ Through this project, I gained practical experience in website security assessme
 ### Author
 
 **Duduku Sravani**
-Cyber Security Intern | Future Interns
-GitHub Portfolio Project – Task 01 
+Cyber Security Internship
